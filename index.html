@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>For Lamar</title>
+
+<style>
+*{box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+
+body{
+  margin:0;
+  height:100vh;
+  background:radial-gradient(circle at top,#1c1c2e,#0b0b14);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+}
+
+/* soft stars */
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:#fff;
+  opacity:.6;
+  border-radius:50%;
+  animation:twinkle 6s infinite ease-in-out
+}
+@keyframes twinkle{
+  0%,100%{opacity:.2}
+  50%{opacity:1}
+}
+
+/* main card */
+.card{
+  width:380px;
+  max-width:92%;
+  background:linear-gradient(180deg,#2a2a40,#1a1a2e);
+  border-radius:28px;
+  padding:26px 24px 30px;
+  box-shadow:0 30px 70px rgba(0,0,0,.7);
+  position:relative;
+  text-align:center;
+}
+
+.card::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:28px;
+  background:linear-gradient(135deg,rgba(255,158,205,.25),rgba(199,125,255,.15));
+  pointer-events:none;
+}
+
+/* cute animals */
+.animal{
+  font-size:22px;
+  margin-bottom:6px;
+}
+
+h1{
+  margin:6px 0 4px;
+  font-size:26px;
+  color:#ff9ad5
+}
+
+.sub{
+  font-size:12.5px;
+  color:#c9c9e6;
+  margin-bottom:10px;
+  letter-spacing:.4px
+}
+
+p{
+  font-size:14.8px;
+  color:#e5e5f0;
+  line-height:1.85;
+  margin:12px 0
+}
+
+button{
+  margin-top:18px;
+  background:linear-gradient(135deg,#ff8fcf,#c77dff);
+  border:none;
+  color:#fff;
+  padding:12px 22px;
+  border-radius:999px;
+  font-size:14px;
+  cursor:pointer;
+  box-shadow:0 10px 25px rgba(255,143,207,.45);
+  transition:all .25s ease
+}
+
+button:hover{transform:translateY(-2px) scale(1.03)
+
+button:hover{transform:translateY(-2px)}
+
+.hidden{display:none}
+
+.heart{
+  font-size:26px;
+  margin-top:14px;
+  animation:beat 1.3s infinite
+}
+@keyframes beat{
+  0%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+  100%{transform:scale(1)}
+}
+
+audio{display:none}
+</style>
+</head>
+<body>
+
+<audio id="song" src="K. - Cigarettes After Sex (1).mp3"></audio>
+
+<div class="card">
+  <div class="animal">🐻‍❄️🐰</div>
+  <h1>Lamar</h1>
+  <div class="sub">this is for you 🤍</div>
+
+  <p>
+    I want you to know that I see you and I feel the weight of what I caused.
+    Hurting you was never something I wanted and realizing that I did is something that truly sits heavy on my heart.
+    When you’re upset because of me it hurts in a way I don’t even know how to explain properly.
+  </p>
+
+  <p>
+    You matter to me more than you probably realize.
+    Your feelings are important to me and I hate the thought that I ever made you feel small, ignored, or unsure about where you stand with me.
+    You deserve patience, softness, and someone who listens and learns.
+  </p>
+
+  <div id="extra" class="hidden">
+    <p>
+      I am not perfect and I know I still have things to work on, but my feelings for you are real and they come from a genuine place.
+      I care about you for who you are, the way you think, the way you feel, and the way you exist in this world.
+    </p>
+    <p>
+      I choose you and I choose to do better.
+      I want to protect your heart, respect your emotions, and be someone you can feel safe with.
+      I am here and I am not going anywhere.
+    </p>
+    <div class="heart">💗</div>
+  </div>
+
+  <button onclick="reveal()">Tap me 🤍</button>
+</div>
+
+<script>
+function reveal(){
+  document.getElementById('extra').style.display='block';
+  const a=document.getElementById('song');
+  a.volume=.6;
+  a.play();
+}
+
+for(let i=0;i<40;i++){
+  const s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  s.style.animationDelay=Math.random()*5+'s';
+  document.body.appendChild(s);
+}
+</script>
+
+</body>
+</html>
